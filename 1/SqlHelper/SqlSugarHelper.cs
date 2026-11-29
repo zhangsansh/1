@@ -1,12 +1,10 @@
 ﻿using SqlSugar;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
-using _1.Helper;
 
 namespace _1.SqlHepler
 {
@@ -14,73 +12,19 @@ namespace _1.SqlHepler
     {
         private static readonly SqlSugarScope _db;
 
-        /// <summary>数据库连接串：优先读 App.config 的 SqliteConnection，缺省时使用程序目录下的 1.db</summary>
-        public static string ConnectionString { get; } = BuildConnectionString();
-
         static SqlSugarHelper()
         {
             var config = new ConnectionConfig
             {
                 // 改成 SqliteCore
                 DbType = DbType.Sqlite,
-                ConnectionString = ConnectionString,
+                ConnectionString = "Data Source=C:\\Users\\zjl15\\Desktop\\1\\1.db",
                 IsAutoCloseConnection = true,
                 InitKeyType = InitKeyType.Attribute,
 
             };
 
             _db = new SqlSugarScope(config);
-        }
-
-        private static string BuildConnectionString()
-        {
-            var cfg = AppConfigHelper.Get("SqliteConnection", string.Empty);
-            if (!string.IsNullOrWhiteSpace(cfg)) return cfg.Trim();
-
-            return "Data Source=" + Path.Combine(AppContext.BaseDirectory, "1.db");
-        }
-
-        /// <summary>数据库文件物理路径（从连接串解析，仅用于界面展示）</summary>
-        public static string DatabasePath
-        {
-            get
-            {
-                var cs = ConnectionString;
-                var index = cs.IndexOf("Data Source=", StringComparison.OrdinalIgnoreCase);
-                if (index < 0) return cs;
-
-                var path = cs.Substring(index + "Data Source=".Length).Trim();
-                var end = path.IndexOf(';');
-                if (end >= 0) path = path.Substring(0, end).Trim();
-                return path;
-            }
-        }
-
-        /// <summary>
-        /// 测试数据库连通性，返回可直接显示的结论文本（供帮助页面 / 启动自检使用）。
-        /// </summary>
-        public static bool TestConnection(out string message)
-        {
-            try
-            {
-                var path = DatabasePath;
-                if (!string.IsNullOrEmpty(path) && !File.Exists(path))
-                {
-                    message = "数据库文件不存在：" + path;
-                    return false;
-                }
-
-                var version = _db.Ado.GetString("select sqlite_version()");
-                var count = _db.Queryable<Employee>().Count();
-                message = string.Format("连接正常（SQLite {0}，employee 表 {1} 条记录）", version, count);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                message = "连接异常：" + ex.Message;
-                LogHelper2.Error("数据库连通性检测失败", ex);
-                return false;
-            }
         }
 
         /// <summary>
