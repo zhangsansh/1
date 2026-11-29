@@ -35,11 +35,11 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(23, 119);
+            this.dataGridView1.Location = new System.Drawing.Point(54, 377);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 30;
-            this.dataGridView1.Size = new System.Drawing.Size(1201, 550);
+            this.dataGridView1.Size = new System.Drawing.Size(1161, 317);
             this.dataGridView1.TabIndex = 0;
             // 
             // Page3
@@ -48,7 +48,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.dataGridView1);
             this.Name = "Page3";
-            this.Size = new System.Drawing.Size(1293, 742);
+            this.Size = new System.Drawing.Size(1650, 792);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
